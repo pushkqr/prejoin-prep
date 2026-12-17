@@ -1,6 +1,6 @@
 ## Prejoin Preparation
 
-### A repository including all the commits, changes and progress for the prejoining preparation phase.
+A repository including all the commits, changes and progress for the prejoining preparation phase.
 
 It spans from fundamentals, viz. Git, Typescript/Node basics, to DevOps/CloudOps related technologies, viz. Github Actions, Terraform, AWS Services(SQS, Lambda, Bedrock, Budgets, etc).
 
