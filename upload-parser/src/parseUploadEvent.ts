@@ -2,11 +2,12 @@ export type UploadEvent = {
   bucket: string;
   key: string;
   size: number;
+  eTag: string;
 };
 
 export type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
@@ -45,6 +46,7 @@ export function parseUploadEvent(input: unknown): Result<UploadEvent, string> {
   const bucketName = obj.s3.bucket.name;
   const objectKey = obj.s3.object.key;
   const size = obj.s3.object.size;
+  const eTag = obj.s3.object.eTag;
 
   if (!isNonEmptyString(bucketName) || !isNonEmptyString(objectKey)) {
     return { ok: false, error: 'Bucket name and object key must be non-empty strings' };
@@ -55,11 +57,15 @@ export function parseUploadEvent(input: unknown): Result<UploadEvent, string> {
     return { ok: false, error: 'Invalid size' };
   }
 
+  if(typeof eTag !== 'string' || !isNonEmptyString(eTag)){
+    return {ok: false, error: 'eTag must be non-empty'};
+  }
+
   try {
     const decodedKey = decodeURIComponent(objectKey.replaceAll('+', ' '));
     return {
       ok: true,
-      value: { bucket: bucketName, key: decodedKey, size },
+      value: { bucket: bucketName, key: decodedKey, size, eTag },
     };
   } catch {
     return { ok: false, error: 'Invalid or malformed object key' };
