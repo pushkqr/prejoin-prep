@@ -9,7 +9,7 @@ function makeEvent() {
         eventName: "ObjectCreated:Put",
         s3: {
           bucket: { name: "lab-uploads" },
-          object: { key: "forms/patient+form%2301.png", size: 48213 },
+          object: { key: "forms/patient+form%2301.png", size: 48213, eTag: 'qwerty123'},
         },
       },
     ],
@@ -25,7 +25,7 @@ describe("parseUploadEvent", () => {
   it("parses a valid S3 event and decodes the key", () => {
     expect(parseUploadEvent(makeEvent())).toEqual({
       ok: true,
-      value: { bucket: "lab-uploads", key: "forms/patient form#01.png", size: 48213 },
+      value: { bucket: "lab-uploads", key: "forms/patient form#01.png", size: 48213, eTag: 'qwerty123' },
     });
   });
 
@@ -95,6 +95,23 @@ describe("parseUploadEvent", () => {
     expectError(parseUploadEvent(malformedEvent), "Missing or invalid 's3' structure");
   });
 
+  it("rejects missing eTag", () => {
+    const malformedEvent ={
+      Records: [
+        {
+          eventSource: "aws:s3",
+          eventName: "ObjectCreated:Put",
+          s3: {
+            bucket: { name: "lab-uploads" },
+            object: { key: "forms/patient+form%2301.png", size: 48213},
+          },
+        },
+      ],
+    };
+
+    expectError(parseUploadEvent(malformedEvent), "eTag must be non-empty");
+  });
+
   it("rejects empty key in record", () => {
     const event = makeEvent();
     event.Records[0]!.s3.object.key = "";
@@ -150,4 +167,5 @@ describe("parseUploadEvent", () => {
     event.Records[0]!.s3.object.key = "bad%E0%A4%A";
     expectError(parseUploadEvent(event), "Invalid or malformed object key");
   });
+
 });
