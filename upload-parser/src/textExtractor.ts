@@ -21,7 +21,7 @@ export function createTextExtractor(client: TextractClient) {
       const lines: string[] = [];
 
       for (const block of response.Blocks ?? []) {
-        if (block.BlockType === "WORD" && block.Text) {
+        if (block.BlockType === "LINE" && block.Text) {
           lines.push(block.Text);
         }
       }
