@@ -61,7 +61,7 @@ resource "aws_iam_role_policy" "allow_actions_policy" {
 
 resource "aws_cloudwatch_log_group" "lambda_logs" {
   name              = "/aws/lambda/pushkqr-prejoin-lambda"
-  retention_in_days = 7
+  retention_in_days = 14
 }
 
 resource "aws_lambda_function" "consumer" {
