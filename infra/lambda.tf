@@ -41,9 +41,10 @@ data "aws_iam_policy_document" "allow_actions" {
 }
 
 data "archive_file" "lambda_zip" {
-  type        = "zip"
-  source_file = "${path.module}/../upload-parser/dist/index.cjs"
-  output_path = "${path.module}/../upload-parser/dist/lambda.zip"
+  type             = "zip"
+  source_file      = "${path.module}/../upload-parser/dist/index.cjs"
+  output_path      = "${path.module}/../upload-parser/dist/lambda.zip"
+  output_file_mode = "0644"
 }
 
 
