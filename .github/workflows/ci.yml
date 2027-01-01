@@ -70,12 +70,12 @@ jobs:
             run: yarn build
 
           - name: Setup Terraform
-            uses: hashicorp/setup-terraform@v4
+            uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
             with:
               terraform_version: 1.17.3
 
           - name: Log in to AWS
-            uses: aws-actions/configure-aws-credentials@v6
+            uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
             with:
               role-to-assume: arn:aws:iam::133857166192:role/pushkqr-prejoin-github-plan
               aws-region: ap-south-1
