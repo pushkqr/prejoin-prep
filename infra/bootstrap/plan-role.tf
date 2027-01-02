@@ -53,6 +53,11 @@ data "aws_iam_policy_document" "github_plan_permissions" {
   }
 
   statement {
+    actions   = ["sns:GetTopicAttributes", "sns:ListTagsForResource"]
+    resources = ["arn:aws:sns:ap-south-1:${data.aws_caller_identity.current.account_id}:pushkqr-prejoin-*"]
+  }
+
+  statement {
     actions   = ["lambda:Get*", "lambda:List*"]
     resources = ["*"]
   }
@@ -60,6 +65,11 @@ data "aws_iam_policy_document" "github_plan_permissions" {
   statement {
     actions   = ["logs:DescribeLogGroups", "logs:ListTagsForResource"]
     resources = ["*"]
+  }
+
+  statement {
+    actions   = ["cloudwatch:DescribeAlarms", "cloudwatch:ListTagsForResource"]
+    resources = ["arn:aws:cloudwatch:ap-south-1:${data.aws_caller_identity.current.account_id}:alarm:pushkqr-prejoin-*"]
   }
 
   statement {
