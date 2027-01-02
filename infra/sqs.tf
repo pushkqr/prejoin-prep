@@ -24,7 +24,7 @@ resource "aws_sqs_queue_redrive_allow_policy" "redrive_allow_policy" {
 
 resource "aws_sqs_queue_policy" "queue_policy" {
   queue_url = aws_sqs_queue.queue.id
-  policy = data.aws_iam_policy_document.allow_s3.json
+  policy    = data.aws_iam_policy_document.allow_s3.json
 }
 
 data "aws_iam_policy_document" "allow_s3" {
