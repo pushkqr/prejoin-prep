@@ -53,6 +53,11 @@ data "aws_iam_policy_document" "github_apply_permissions" {
   }
 
   statement {
+    actions   = ["sns:*"]
+    resources = ["arn:aws:sns:ap-south-1:${data.aws_caller_identity.current.account_id}:pushkqr-prejoin-*"]
+  }
+
+  statement {
     actions   = ["lambda:*"]
     resources = ["arn:aws:lambda:ap-south-1:${data.aws_caller_identity.current.account_id}:function:pushkqr-prejoin-*"]
   }
@@ -70,6 +75,11 @@ data "aws_iam_policy_document" "github_apply_permissions" {
   statement {
     actions   = ["logs:DescribeLogGroups"]
     resources = ["*"]
+  }
+
+  statement {
+    actions   = ["cloudwatch:*"]
+    resources = ["arn:aws:cloudwatch:ap-south-1:${data.aws_caller_identity.current.account_id}:alarm:pushkqr-prejoin-*"]
   }
 
   statement {
